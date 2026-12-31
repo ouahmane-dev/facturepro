@@ -8,13 +8,13 @@ Système complet de facturation, gestion de stock et pilotage commercial pour TP
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Prisma](https://img.shields.io/badge/Prisma-5.0-2D3748?logo=prisma&logoColor=white)](https://www.prisma.io/)
 
-## 🌐 Démo en ligne
+## Démo en ligne
 
-🔗 **[facturepro.mouahmane.com](https://facturepro.mouahmane.com/)**
+ **[facturepro.mouahmane.com](https://facturepro.mouahmane.com/)**
 
 > Instance publique en mode démonstration (données fictives, paramètres verrouillés).
 
-## ✨ Fonctionnalités
+## Fonctionnalités
 
 ### Commercial & Facturation
 - **7 types de documents** : Devis, Proformas, Factures, Bons de livraison, Avoirs, Bons de commande, Bons de réception.
@@ -39,7 +39,7 @@ Système complet de facturation, gestion de stock et pilotage commercial pour TP
 - **Journal d'activité** : Traçabilité complète des actions sensibles.
 - **Double mode** : Local (localStorage pour démo) et API (PostgreSQL pour production).
 
-## 🛠 Stack Technique
+## Stack Technique
 
 | Couche | Technologies |
 |--------|--------------|
@@ -48,7 +48,7 @@ Système complet de facturation, gestion de stock et pilotage commercial pour TP
 | **Base de données** | PostgreSQL 16, Prisma 5 |
 | **Sécurité** | JWT (httpOnly), bcrypt, Zod |
 
-## 🚀 Installation
+## Installation
 
 ```bash
 # Cloner le dépôt
