@@ -1,0 +1,73 @@
+/* Chrome de la sidebar — importé par le composant, toujours appliqué. */
+
+.sidebar .nav-search {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 9px 12px; margin-bottom: 10px; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .05);
+  color: rgba(255, 255, 255, .55); font-size: 12.5px; font-weight: 500; font-family: inherit;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.sidebar .nav-search:hover { border-color: var(--emerald); background: rgba(14, 159, 110, .12); color: #fff; }
+.sidebar .nav-search span { flex: 1; text-align: left; }
+.sidebar .nav-search kbd {
+  font-family: inherit; font-size: 10.5px; font-weight: 700; line-height: 1.4;
+  padding: 2px 6px; border-radius: 5px; white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .08); color: inherit;
+}
+
+.sidebar .nav-scroll { flex: 1; overflow-y: auto; margin-top: 2px; padding-right: 2px; }
+.sidebar .nav-scroll::-webkit-scrollbar { width: 6px; }
+.sidebar .nav-scroll::-webkit-scrollbar-track { background: transparent; }
+.sidebar .nav-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .15); border: 0; border-radius: 8px; }
+.sidebar .nav-scroll::-webkit-scrollbar-thumb:hover { background: var(--emerald); }
+.sidebar .nav-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }
+
+.sidebar .nav-group { margin-bottom: 6px; }
+.sidebar .nav-section-btn {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  padding: 8px 12px 5px; border: 0; background: none; cursor: pointer; border-radius: 8px;
+  font-family: inherit; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .45); transition: color .15s, background .15s;
+}
+.sidebar .nav-section-btn:hover { color: rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .04); }
+.sidebar .nav-chevron { transition: transform .25s cubic-bezier(.2, .7, .3, 1); }
+.sidebar .nav-chevron.closed { transform: rotate(-90deg); }
+
+.sidebar .nav-group-body {
+  display: grid; grid-template-rows: 1fr;
+  transition: grid-template-rows .28s cubic-bezier(.2, .7, .3, 1);
+}
+.sidebar .nav-group-body.collapsed { grid-template-rows: 0fr; }
+.sidebar .nav-group-inner { overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: 3px; }
+
+.sidebar .nav-badge.alert { background: var(--red); color: #fff; animation: pulseBadge 2s ease-in-out infinite; }
+.sidebar .nav-link.active .nav-badge.alert { background: rgba(255, 255, 255, .25); animation: none; }
+@keyframes pulseBadge {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, .5); }
+  50% { box-shadow: 0 0 0 5px rgba(220, 38, 38, 0); }
+}
+
+.sidebar .sidebar-foot { flex-direction: column; align-items: stretch; gap: 10px; }
+.sidebar .save-indicator { display: flex; align-items: center; gap: 7px; font-size: 11px; color: rgba(255, 255, 255, .5); }
+.sidebar .save-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); flex-shrink: 0;
+  animation: pulseSave 2.4s ease-in-out infinite;
+}
+@keyframes pulseSave {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(14, 159, 110, .55); }
+  50% { box-shadow: 0 0 0 4px rgba(14, 159, 110, 0); }
+}
+.sidebar .version-chip {
+  margin-left: auto; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+  background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .6); white-space: nowrap;
+}
+.sidebar .version-chip.demo-chip { background: rgba(242, 193, 78, .16); color: var(--gold-light); }
+.sidebar .version-chip.tight { margin-left: 0; }
+.sidebar .foot-identity { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.sidebar .foot-identity strong { color: #fff; font-size: 13px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar .foot-identity small { color: rgba(255, 255, 255, .5); font-size: 11px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar .foot-identity > div { min-width: 0; }
+
+@media print {
+  .sidebar .nav-search { display: none !important; }
+}

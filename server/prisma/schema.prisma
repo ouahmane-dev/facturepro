@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  role         String    @default("staff")
+  title        String?
+  phone        String?
+  status       String    @default("actif")
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  lastLogin    DateTime?
+  audits       AuditLog[]
+}
+
+model RolePermission {
+  id      String   @id @default(uuid())
+  role    String
+  module  String
+  actions String[]
+  @@unique([role, module])
+}
+
+model Client {
+  id        String    @id
+  name      String
+  contact   String?
+  email     String?
+  phone     String?
+  city      String?
+  address   String?
+  ice       String?
+  taxId     String?   @map("if")
+  rc        String?
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+  documents Document[]
+}
+
+model Supplier {
+  id        String    @id
+  name      String
+  contact   String?
+  email     String?
+  phone     String?
+  city      String?
+  address   String?
+  ice       String?
+  taxId     String?   @map("if")
+  rc        String?
+  terms     Int       @default(30)
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+  documents Document[]
+  products  Product[]
+}
+
+model Warehouse {
+  id        String   @id
+  name      String
+  address   String?
+  isDefault Boolean  @default(false)
+  products  Product[]
+}
+
+model Product {
+  id            String    @id
+  sku           String    @unique
+  label         String
+  category      String
+  unit          String    @default("pcs")
+  purchasePrice Float     @default(0)
+  price         Float     @default(0)
+  stock         Float     @default(0)
+  minStock      Float     @default(0)
+  tvaRate       Float     @default(20)
+  location      String?
+  sortOrder     Int       @default(0)
+  supplierId    String?
+  warehouseId   String?
+  createdAt     DateTime  @default(now())
+  deletedAt     DateTime?
+  supplier      Supplier? @relation(fields: [supplierId], references: [id])
+  warehouse     Warehouse? @relation(fields: [warehouseId], references: [id])
+  movements     StockMovement[]
+  @@index([category])
+}
+
+model Document {
+  id            String    @id
+  number        String    @unique
+  type          String
+  status        String    @default("brouillon")
+  date          DateTime
+  dueDate       DateTime?
+  tvaEnabled    Boolean   @default(true)
+  tvaRate       Float     @default(20)
+  notes         String?
+  clientId      String?
+  supplierId    String?
+  sourceDocId   String?
+  convertedToId String?
+  stockApplied  Boolean   @default(false)
+  paymentMethod String?
+  reminderCount Int       @default(0)
+  sentAt        DateTime?
+  paidAt        DateTime?
+  remindedAt    DateTime?
+  snoozedUntil  DateTime?
+  acceptedAt    DateTime?
+  confirmedAt   DateTime?
+  receivedAt    DateTime?
+  preparedAt    DateTime?
+  shippedAt     DateTime?
+  deliveredAt   DateTime?
+  validatedAt   DateTime?
+  appliedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+  client        Client?   @relation(fields: [clientId], references: [id])
+  supplier      Supplier? @relation(fields: [supplierId], references: [id])
+  lines         DocumentLine[]
+  payments      Payment[]
+  @@index([type, date])
+  @@index([clientId])
+  @@index([supplierId])
+}
+
+model DocumentLine {
+  id         String   @id
+  documentId String
+  label      String
+  qty        Float    @default(1)
+  price      Float    @default(0)
+  remise     Float    @default(0)
+  sortOrder  Int      @default(0)
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  @@index([documentId])
+}
+
+model StockMovement {
+  id          String   @id
+  number      String
+  productId   String
+  warehouseId String?
+  type        String
+  qty         Float
+  reason      String
+  date        DateTime
+  ref         String?
+  supplierId  String?
+  clientId    String?
+  unitCost    Float?
+  note        String?
+  stockAfter  Float
+  createdAt   DateTime @default(now())
+  product     Product  @relation(fields: [productId], references: [id])
+  @@index([date])
+  @@index([productId])
+}
+
+model Payment {
+  id         String   @id
+  documentId String
+  amount     Float
+  method     String
+  date       DateTime
+  createdAt  DateTime @default(now())
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}
+
+model Template {
+  id         String  @id
+  name       String
+  type       String  @default("facture")
+  tvaEnabled Boolean @default(true)
+  tvaRate    Float   @default(20)
+  notes      String?
+  lines      Json
+  createdAt  DateTime @default(now())
+}
+
+model NumberSequence {
+  id        String @id @default(uuid())
+  type      String
+  year      Int
+  lastValue Int    @default(0)
+  @@unique([type, year])
+}
+
+model AuditLog {
+  id       String   @id
+  at       DateTime @default(now())
+  userId   String?
+  userName String
+  action   String
+  detail   String
+  tone     String   @default("info")
+  user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  @@index([at])
+}
+
+model Setting {
+  key   String @id
+  value Json
+}

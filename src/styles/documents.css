@@ -1,0 +1,56 @@
+/* Types de documents — chips, tampons, BL, avoirs. */
+
+.kind-chip {
+  display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.kind-devis { background: var(--blue-50); color: var(--blue); border-color: #C9D8FB; }
+.kind-proforma { background: #F1EBFD; color: var(--violet); border-color: #DEC9F8; }
+.kind-facture { background: var(--emerald-50); color: var(--emerald-dark); border-color: #BFE6D6; }
+.kind-bl { background: #E4F4F2; color: var(--teal); border-color: #BFE3DF; }
+.kind-avoir { background: var(--red-50); color: var(--red); border-color: var(--red-200); }
+.kind-bc { background: var(--amber-50); color: var(--amber); border-color: #EBD9B4; }
+.kind-br { background: #E6F6F4; color: #0F766E; border-color: #BFE3DF; }
+
+.chip-count {
+  margin-left: 4px; padding: 0 6px; border-radius: 999px;
+  background: rgba(11, 18, 32, .08); font-size: 10.5px; font-weight: 700;
+}
+.chip.active .chip-count { background: rgba(255, 255, 255, .2); }
+
+.doc-ref { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.paper-unit-summary {
+  width: 220px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px;
+  padding: 14px 16px; border-radius: 12px; background: #FAF8F2; border: 1px solid var(--line);
+}
+.paper-unit-summary span { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.paper-unit-summary strong { font-family: var(--font-display); font-size: 26px; color: var(--teal); }
+
+.paper-bl .paper-lines th:nth-child(n+2), .paper-bl .paper-lines td:nth-child(n+2) { text-align: right; }
+
+.totals-credit .totals-row.grand span:last-child { color: var(--red); }
+
+.stamp-devis { color: var(--blue); }
+.stamp-proforma { color: var(--violet); }
+.stamp-bl { color: var(--teal); }
+.stamp-avoir { color: var(--red); }
+.stamp-bc { color: var(--amber); }
+.stamp-br { color: #0F766E; }
+
+.paper-status-note {
+  position: absolute; top: 14px; left: 38px; font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
+}
+.paper-preview .paper-status-note { display: none; }
+
+.doc-form-hint { font-size: 12px; margin-top: 10px; }
+
+@media (max-width: 640px) {
+  .paper-status-note { left: 20px; }
+  .paper-unit-summary { width: 100%; }
+}
+@media print {
+  .paper-status-note { display: none; }
+}
